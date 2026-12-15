@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rajeev Daga: portfolio
 
-## Getting Started
+A portfolio for an engineer working across enterprise planning, data and AI. Built with Next.js (App Router) and Tailwind CSS.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # local dev server at http://localhost:3000
+npm run build   # production build
+npm run start   # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `/` Home: name, role, intro, about, skills and three featured projects
+- `/projects` Projects, filterable by tool, each with its business question
+- `/projects/[slug]` Case study: business question, process, differentiators, advantages
+- `/experience` Roles with headline results
+- `/writing` Case studies list
+- `/contact` Email, GitHub and LinkedIn (placeholder)
+- `/resume.pdf` Resume
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where content lives
 
-## Learn More
+- `content/profile.ts` name, role, intro, about, skills, contact
+- `content/projects.ts` projects and case-study details
+- `content/experience.ts` roles and impact numbers
 
-To learn more about Next.js, take a look at the following resources:
+## What was tried
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Guidance from DataTalks and Colorlib applied as rules: business question first, one measured result per project, tool tags and filters, code links, and a README that says what was tried.
+- Plain pages with no 3D or animation library, so pages stay fast on mobile.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## What did not work or is not finished
 
-## Deploy on Vercel
+- Two projects have no code repository link yet (Bulking App, Mental Health Matters), so the site shows "link not set yet".
+- Projects do not yet have measured results in `content/projects.ts`, so the Projects page shows "not recorded yet". Add a number to each project to fill this in.
+- The "what failed and what is out of scope" section on each case study says "not recorded yet" until those notes are written.
+- LinkedIn URL is not set yet.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Known limitations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Content is hand-edited in TypeScript files, with no CMS.
+- The contact page has no form, by design; it uses email and profile links.
