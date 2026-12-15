@@ -2,6 +2,7 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/experience", label: "Experience" },
   { href: "/writing", label: "Writing" },
