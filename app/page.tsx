@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/content/profile";
 import { Timeline } from "@/components/Timeline";
+import { Section, bodyText } from "@/components/Section";
 
 export default function Home() {
   return (
@@ -13,25 +14,24 @@ export default function Home() {
         <p className="max-w-xl text-lg leading-8 text-neutral-300">{profile.intro}</p>
       </section>
 
-      <section className="flex flex-col gap-5">
-        <h2 className="text-sm uppercase tracking-widest text-neutral-500">About</h2>
-        <p className="max-w-xl text-lg leading-8 text-neutral-200">{profile.about}</p>
-      </section>
+      <Section title="About">
+        <p className={bodyText}>{profile.about}</p>
+      </Section>
 
-      <section className="flex flex-col gap-5">
-        <h2 className="text-sm uppercase tracking-widest text-neutral-500">Professional summary</h2>
-        <p className="max-w-xl leading-8 text-neutral-400">{profile.summary}</p>
-      </section>
+      <Section title="Professional summary">
+        <p className={bodyText}>{profile.summary}</p>
+      </Section>
 
-      <section className="flex flex-col gap-10">
-        <div className="flex items-baseline justify-between">
-          <h2 className="text-sm uppercase tracking-widest text-neutral-500">Experience</h2>
+      <Section
+        title="Experience"
+        action={
           <Link href="/experience" className="text-sm text-neutral-400 hover:text-neutral-100">
             Full timeline →
           </Link>
-        </div>
+        }
+      >
         <Timeline />
-      </section>
+      </Section>
 
       <section className="flex flex-wrap gap-6 text-sm text-neutral-400">
         <Link href="/projects" className="hover:text-neutral-100">Projects</Link>

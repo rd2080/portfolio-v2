@@ -26,8 +26,8 @@ export const projects: Project[] = [
     slug: "bulking-app",
     tagline: "A tracker built for gaining weight, not cutting it.",
     summary:
-      "Food and macro tracking, a bodyweight workout coach and calisthenics skill paths, in one installable app.",
-    stack: ["Next.js", "TypeScript", "Supabase", "Vercel"],
+      "An end-to-end nutrition and fitness platform: adaptive calorie targets, structured workout progression, and a RAG assistant that answers from cited sources.",
+    stack: ["Next.js", "FastAPI", "LangChain", "Supabase", "pgvector", "Vercel"],
     liveUrl: "https://bulking-app-five.vercel.app/login",
     githubUrl: undefined, // TODO: add the repo URL
     details: {
@@ -61,6 +61,7 @@ export const projects: Project[] = [
         "Calisthenics skill paths: 15 goals, each with stages that unlock in order.",
         "A coach that eases the first session back after a break of a week or more.",
         "Food logs keep the values they were logged with, so editing a food never rewrites history.",
+        "The nutrition assistant uses hybrid BM25 and vector retrieval with reranking, so every answer is grounded in cited sources.",
       ],
       advantages: [
         "Food tracking, workouts and progress in one app, so the numbers connect.",
@@ -75,7 +76,7 @@ export const projects: Project[] = [
     slug: "personal-development-assistant",
     tagline: "A prompt scorer that tells you what is missing before you run it.",
     summary:
-      "A Claude Code plugin, /reprompt, that scores your prompt with a script, asks for the detail you left out, and writes a stronger version.",
+      "A Claude Code plugin, /reprompt, that turns a raw request into a production-ready prompt through rounds of clarifying questions.",
     stack: ["Node.js", "Claude Code plugin"],
     githubUrl: "https://github.com/rd2080/Personal-Development-Assistant",
     details: {
@@ -100,7 +101,8 @@ export const projects: Project[] = [
         },
       ],
       uniquePoints: [
-        "The score comes from a script, not from the model, so it cannot flatter its own prompt.",
+        "The score comes from a six-dimension rubric (clarity, specificity, structure, constraints, verifiability, decomposition), not from the model, so it cannot flatter its own prompt.",
+        "Only prompts that score 7/10 or above are released.",
         "Three run modes: an autonomous loop, a mode that asks before critical actions, and step by step.",
         "Reverse mode: write a prompt from an example output.",
         "Real examples for few-shot prompts, each with a source link and a fit score.",

@@ -1,8 +1,5 @@
-// Each job has its own page. The home page shows the role and a short summary.
-// DRAFT text is marked. The learnings are written from the resume's bullets and need your check.
-
-export type Stat = { value: string; label: string; detail: string };
-export type Step = { title: string; body: string };
+// Each role: one headline result, a short summary, and highlights that never repeat the headline's numbers.
+// Source: the Anaplan and AI resumes. Edit wording here; the timeline reads from this file.
 
 export type Experience = {
   slug: string;
@@ -10,16 +7,10 @@ export type Experience = {
   role: string;
   location: string;
   period: string;
-  /** One headline result, shown on the home page. */
+  /** The lead result. Its numbers are not repeated in the highlights. */
   headline: string;
   summary: string;
-  tags: string[];
-  details: {
-    impact: Stat[];
-    process: Step[];
-    learnings: string[];
-    milestones: string[];
-  };
+  highlights: string[];
 };
 
 export const experiences: Experience[] = [
@@ -29,61 +20,16 @@ export const experiences: Experience[] = [
     role: "Anaplan Model Developer Apprentice",
     location: "Bengaluru, Karnataka",
     period: "Jan 2026 – Jul 2026",
-    headline: "18% less storage on a planning model",
+    headline: "Cut storage by 18% on the GHQ Marketing commercial reporting model.",
     summary:
-      "Built and standardised enterprise planning models for finance, commercial reporting and supply chain teams.",
-    tags: ["Anaplan", "FP&A", "Enterprise planning", "Model governance"],
-    details: {
-      impact: [
-        {
-          value: "18%",
-          label: "Less storage",
-          detail:
-            "Optimised the GHQ Marketing commercial reporting model, reducing storage while adding reporting across market share, shelf share, brand performance and financial KPIs.",
-        },
-        {
-          value: "75+",
-          label: "Pages standardised",
-          detail: "Standardised Anaplan New UX pages, improving usability, consistency and governance across enterprise planning applications.",
-        },
-        {
-          value: "5+",
-          label: "Enterprise models supported",
-          detail: "Across commercial reporting, supply chain, financial planning and resource planning.",
-        },
-      ],
-      process: [
-        {
-          title: "Work with finance",
-          body: "Partnered with finance stakeholders on FP&A cycles for the South America Zone: Budget, the 1-year plan (1YP) and the monthly cycle.",
-        },
-        {
-          title: "Translate requirements",
-          body: "Turned business requirements into Anaplan model logic, so the model reflects how the business plans.",
-        },
-        {
-          title: "Optimise",
-          body: "Reworked the GHQ commercial reporting model to reduce storage and extend what it reports on.",
-        },
-        {
-          title: "Standardise",
-          body: "Standardised the UX pages across enterprise applications, so every team works in the same way.",
-        },
-        {
-          title: "Support",
-          body: "Kept five or more enterprise models working across reporting, supply chain, finance and resource planning.",
-        },
-      ],
-      // DRAFT: confirm or replace with your own learnings.
-      learnings: [
-        "Start from the business question, then design the model logic.",
-        "Standardise first, then govern: consistent pages cut support work for everyone.",
-        "Stay close to stakeholders through each planning cycle (Budget, 1YP and monthly).",
-      ],
-      milestones: [
-        "AB InBev Culture Award nomination for supporting three business-critical models.",
-      ],
-    },
+      "I design and support the Anaplan models that finance, supply chain and resource planning teams work in every cycle.",
+    highlights: [
+      "Designed the Global Supply Chain Finance Data Hub from scratch, structuring its modules, lists, line items and import actions around business requirements.",
+      "Own five or more enterprise Anaplan applications across three regions, resolving defects and correcting data discrepancies with regional stakeholders.",
+      "Supported the Budget, One-Year Plan and Monthly Cycle FP&A processes for the South America Zone by building the model logic.",
+      "Standardised more than 75 Anaplan New UX pages, including saved views, boards, worksheets and export actions, for usability and governance.",
+      "Received the 2026 AB InBev Culture Award for supporting business-critical planning models.",
+    ],
   },
   {
     slug: "angel-one",
@@ -91,47 +37,13 @@ export const experiences: Experience[] = [
     role: "Data Scientist Intern",
     location: "Mumbai, Maharashtra",
     period: "Jun 2025 – Jan 2026",
-    headline: "17% → 34% CRM tagging accuracy",
-    summary: "Improved customer data quality and built the pipelines that keep dashboards current.",
-    tags: ["Python", "ETL pipelines", "CRM analytics", "Generative AI"],
-    details: {
-      impact: [
-        {
-          value: "17% → 34%",
-          label: "CRM tagging accuracy",
-          detail: "Improved CRM product tagging accuracy, enhancing customer segmentation and targeting.",
-        },
-        {
-          value: "Automated",
-          label: "Dashboard refresh",
-          detail: "Designed automated ETL pipelines for the Anifty Dashboard refresh workflows, reducing manual effort.",
-        },
-      ],
-      process: [
-        {
-          title: "Understand usage",
-          body: "Analysed user engagement metrics to see where the data mattered most.",
-        },
-        {
-          title: "Improve the data",
-          body: "Raised CRM product tagging accuracy from 17% to 34%, which made segmentation and targeting more effective.",
-        },
-        {
-          title: "Automate delivery",
-          body: "Designed ETL pipelines to refresh the Anifty Dashboard, so the team stopped refreshing it by hand.",
-        },
-        {
-          title: "Apply AI",
-          body: "Contributed to AI-driven news summarisation initiatives that supported product and business decisions.",
-        },
-      ],
-      // DRAFT: confirm or replace with your own learnings.
-      learnings: [
-        "Data quality sets the ceiling for segmentation and targeting.",
-        "Automate the refresh before building more dashboards.",
-        "Measure engagement first, then decide what AI should do.",
-      ],
-      milestones: [],
-    },
+    headline: "Doubled CRM event-tagging coverage from 17% to 34%.",
+    summary:
+      "I improved the data behind customer segmentation and targeting, and built the pipelines that keep the CRM dashboard current.",
+    highlights: [
+      "Made 5 billion event records usable for customer segmentation and targeting.",
+      "Cut the CRM dashboard refresh time by 25%, from 11h 24m to 8h 32m, by optimising the PySpark and SQL ETL pipeline on Databricks.",
+      "Added data quality validation to clickstream ingestion, including a screen-time cap, so bad data stopped before it reached the dashboard.",
+    ],
   },
 ];

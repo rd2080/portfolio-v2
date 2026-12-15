@@ -1,7 +1,8 @@
 import { experiences } from "@/content/experience";
+import { listItem } from "@/components/Section";
 
 // A vertical timeline. The role leads; the headline is secondary.
-// `detailed` adds the summary and impact numbers for each role.
+// `detailed` adds the summary and highlights for each role (used on the Experience page).
 export function Timeline({ detailed = false }: { detailed?: boolean }) {
   return (
     <ol className="relative ml-2 flex flex-col gap-14 border-l border-neutral-800 pl-8">
@@ -15,19 +16,16 @@ export function Timeline({ detailed = false }: { detailed?: boolean }) {
           </p>
           {detailed ? (
             <>
-              <p className="pt-2 text-neutral-400">{job.headline}</p>
+              <p className="pt-2 text-neutral-300">{job.headline}</p>
               <p className="max-w-xl leading-8 text-neutral-400">{job.summary}</p>
-              <dl className="grid gap-4 pt-2 sm:grid-cols-3">
-                {job.details.impact.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex flex-col gap-2 rounded-lg border border-neutral-800 bg-neutral-900/50 p-5"
-                  >
-                    <dt className="text-sm text-neutral-500">{stat.label}</dt>
-                    <dd className="text-3xl font-semibold text-neutral-50">{stat.value}</dd>
-                  </div>
+              <ul className="flex flex-col gap-3 pt-2">
+                {job.highlights.map((point) => (
+                  <li key={point} className={listItem}>
+                    <span className="text-neutral-600">—</span>
+                    <span>{point}</span>
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </>
           ) : null}
         </li>
