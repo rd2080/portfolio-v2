@@ -24,15 +24,15 @@ export const projects: Project[] = [
   {
     name: "Bulking App",
     slug: "bulking-app",
-    tagline: "Food, workouts and skill paths in one app.",
+    tagline: "A tracker built for gaining weight, not cutting it.",
     summary:
-      "A PWA for food and macro tracking, a bodyweight workout coach, calisthenics skill paths, and an exercise library.",
+      "Food and macro tracking, a bodyweight workout coach and calisthenics skill paths, in one installable app.",
     stack: ["Next.js", "TypeScript", "Supabase", "Vercel"],
     liveUrl: "https://bulking-app-five.vercel.app/login",
     githubUrl: undefined, // TODO: add the repo URL
     details: {
       problem:
-        "Gaining weight needs the same daily discipline as losing it, but most tracking apps are built around staying under a limit. Calorie and macro targets have to rise as training gets harder, and logging has to keep working on a weak mobile connection.",
+        "Most calorie apps are built for cutting: you get a limit and you try to stay under it. Bulking flips that. The target has to go up as training gets harder, and every number should feel like a goal to reach, not a ceiling. Logging also has to survive a weak connection, because most people log a meal in a gym or a kitchen, not at a desk.",
       process: [
         {
           title: "Plan before code",
@@ -73,14 +73,14 @@ export const projects: Project[] = [
   {
     name: "Personal Development Assistant",
     slug: "personal-development-assistant",
-    tagline: "Scores and improves a prompt before you run it.",
+    tagline: "A prompt scorer that tells you what is missing before you run it.",
     summary:
-      "A Claude Code plugin (/reprompt) that scores a prompt with a script, asks clarifying questions, and writes an improved prompt.",
+      "A Claude Code plugin, /reprompt, that scores your prompt with a script, asks for the detail you left out, and writes a stronger version.",
     stack: ["Node.js", "Claude Code plugin"],
     githubUrl: "https://github.com/rd2080/Personal-Development-Assistant",
     details: {
       problem:
-        "Most weak results from an AI assistant start with a vague prompt. People often do not know what detail to add, and when they do, writing a good prompt takes time.",
+        "Most weak answers from an AI assistant start with a weak prompt, and the person writing it often cannot see which detail is missing. The goal was a prompt that is good enough to run the first time, without rewriting it by hand each time.",
       process: [
         {
           title: "Score first",
@@ -116,14 +116,14 @@ export const projects: Project[] = [
   {
     name: "Mental Health Matters",
     slug: "mental-health-matters",
-    tagline: "An assessment that shapes a chatbot's replies.",
+    tagline: "An assessment that gives a chatbot something real to work from.",
     summary:
-      "An assessment engine that turns a user's answers into a structured profile and a downloadable report, which the chatbot then uses.",
+      "An assessment engine that turns answers into a structured profile and a downloadable report, which the chatbot then uses to reply.",
     stack: ["Python", "Generative AI", "Streamlit", "Prompt engineering"],
     details: {
       // DRAFT: problem statement. Confirm the wording.
       problem:
-        "A self-assessment only helps if the person gets something clear back, and a chatbot that does not know the result gives generic replies. The project connects the two.",
+        "An assessment only helps if the person gets something useful back, and a chatbot that does not know the result gives generic replies. This project connects the two, so the conversation starts from where the person actually is.",
       process: [
         {
           title: "Build the assessment engine",

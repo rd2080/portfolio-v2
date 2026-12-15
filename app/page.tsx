@@ -16,6 +16,10 @@ export default function Home() {
       <section className="flex flex-col gap-5">
         <h2 className="text-sm uppercase tracking-widest text-neutral-500">About</h2>
         <p className="max-w-xl text-lg leading-8 text-neutral-200">{profile.about}</p>
+      </section>
+
+      <section className="flex flex-col gap-5">
+        <h2 className="text-sm uppercase tracking-widest text-neutral-500">Professional summary</h2>
         <p className="max-w-xl leading-8 text-neutral-400">{profile.summary}</p>
       </section>
 
